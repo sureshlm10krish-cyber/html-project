@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Room Complaint Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">Hostel Room Complaint Tracker</div>
+        <nav class="nav">
+            <button class="nav-btn active" onclick="showPage('studentPage', this)">Student</button>
+            <button class="nav-btn" onclick="showPage('trackPage', this)">Track Progress</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section id="studentPage" class="page">
+            <div class="card">
+                <h2>Submit a Complaint</h2>
+                <p class="muted">Fill in the details below. Fields marked * are required.</p>
+                <form id="complaintForm">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="studentName">Name *</label>
+                            <input type="text" id="studentName" placeholder="Enter your name">
+                            <small class="error" id="nameError"></small>
+                        </div>
+                        <div class="field">
+                            <label for="regNo">Registration Number *</label>
+                            <input type="text" id="regNo" maxlength="8" placeholder="Enter registration number">
+                            <small class="error" id="regError"></small>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="mobile">Mobile / Contact Number *</label>
+                        <input type="tel" id="mobile" maxlength="10" placeholder="10-digit mobile number">
+                        <small class="error" id="mobileError"></small>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="hostel">Hostel Number *</label>
+                            <select id="hostel">
+                                <option value="">Select hostel Number</option>
+                                <option>Hostel 1</option><option>Hostel 2</option>
+                                <option>Hostel 3</option><option>Hostel 4</option>
+                            </select>
+                            <small class="error" id="hostelError"></small>
+                        </div>
+                        <div class="field">
+                            <label for="room">Room Number *</label>
+                            <input type="text" id="room" placeholder="Enter room number">
+                            <small class="error" id="roomError"></small>
+                        </div>
+                    </div>
+                    <div class="field search-field">
+                        <label for="categorySearch">Search Category</label>
+                        <input type="text" id="categorySearch" placeholder="Try fan, tap, Wi-Fi...">
+                        <div id="searchResults" class="search-results hidden"></div>
+                    </div>
+                    <div class="field">
+                        <label for="masterCategory">Master Category *</label>
+                        <select id="masterCategory"><option value="">Select a category</option></select>
+                        <small class="error" id="masterError"></small>
+                    </div>
+                    <div class="field">
+                        <label for="category">Category *</label>
+                        <select id="category"><option value="">Select a category</option></select>
+                        <small class="error" id="categoryError"></small>
+                    </div>
+                    <div class="field">
+                        <label for="subCategory">Subcategory *</label>
+                        <select id="subCategory"><option value="">Select a category</option></select>
+                        <small class="error" id="subCategoryError"></small>
+                    </div>
+                    <div class="field">
+                        <label for="subject">Subject *</label>
+                        <input type="text" id="subject" placeholder="Short complaint title">
+                        <small class="error" id="subjectError"></small>
+                    </div>
+                    <div class="field">
+                        <label for="description">Description *</label>
+                        <textarea id="description" rows="5" maxlength="500" placeholder="Explain your problem"></textarea>
+                        <div class="counter"><span id="remaining">500</span> characters remaining</div>
+                        <small class="error" id="descriptionError"></small>
+                    </div>
+                    <div class="field">
+                        <label for="image">Choose Image (optional)</label>
+                        <input type="file" id="image" accept="image/*">
+                        <small class="muted">This demo saves the selected file name, not the image itself.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Submit Complaint</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="trackPage" class="page hidden">
+            <div class="card">
+                <h2>Track Complaint Progress</h2>
+                <p class="muted">Enter your registration number or complaint ID.</p>
+                <form id="trackForm" class="inline-form">
+                    <input type="text" id="trackSearch" placeholder="Registration number or complaint ID">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+                <p id="trackMessage" class="message"></p>
+            </div>
+            <div id="trackResult"></div>
+        </section>
+
+    </main>
+
+    <div id="popup" class="popup hidden">
+        <div class="popup-box">
+            <h3 id="popupTitle">Message</h3>
+            <p id="popupText"></p>
+            <button class="btn btn-primary" onclick="closePopup()">OK</button>
+        </div>
+    </div>
+    <footer class="footer">Hostel Room Complaint Tracker — College Project</footer>
+    <script src="script.js"></script>
+</body>
+</html>
